@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>/* pembaruan otomatis: cek version.txt di server; kalau versinya lebih baru dari halaman ini, muat ulang versi terbaru (tanpa Ctrl+Shift+R) */
-(function(){var B="20261201-130948-52381d";if(location.protocol==="file:"||B.charAt(0)==="_")return;var u;try{u=new URL(location.href)}catch(e){return}
+(function(){var B="20261201-140547-82f62a";if(location.protocol==="file:"||B.charAt(0)==="_")return;var u;try{u=new URL(location.href)}catch(e){return}
 fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();
 if(/^[0-9a-z-]{4,40}$/.test(v)&&v!==B&&u.searchParams.get("v")!==v){u.searchParams.set("v",v);location.replace(u.toString());}}).catch(function(){});})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -289,6 +289,12 @@ img.char{position:absolute;display:block;pointer-events:none;user-select:none;-w
 @keyframes ukZoom{from{transform:scale(1.03)}to{transform:scale(1)}}
 .ukcard{position:absolute;left:calc(var(--u) * 40);top:calc(var(--u) * 144);width:calc(var(--u) * 564);height:calc(var(--u) * 431);border-radius:calc(var(--u) * 30);background:#FBF6EC;box-shadow:0 calc(var(--u) * 14) calc(var(--u) * 34) rgba(30,10,0,.32);display:flex;flex-direction:column;align-items:center;justify-content:center;animation:popIn .8s var(--ease) backwards}
 .uk[data-mode="makna"] .ukcard{display:none}
+/* BUG-009 validasi: baris aksara di kartu makna memakai huruf yang sama dengan pusaka & permainan (ukuran seragam) */
+.ukmk{display:none;position:absolute;left:calc(var(--u) * 66);top:calc(var(--u) * 138);width:calc(var(--u) * 528);height:calc(var(--u) * 130);background:#FAF7ED;justify-content:space-around;align-items:center;pointer-events:none}
+.uk[data-mode="makna"] .ukmk{display:flex}
+.ukmk span{display:flex;flex-direction:column;align-items:center;width:calc(var(--u) * 100)}
+.ukmk b{font:700 calc(var(--u) * 54)/1.05 'AksaraJawa','Noto Sans Javanese',serif;color:#4A2E1A}
+.ukmk em{font:600 calc(var(--u) * 30)/1 'Fredoka',sans-serif;font-style:normal;color:#4A3A2E;margin-top:calc(var(--u) * 8)}
 .ukcard b{font-size:calc(var(--u) * 150);line-height:1.1;color:var(--wood)}
 .ukcard p{margin:calc(var(--u) * 4) 0 calc(var(--u) * 30);font:600 calc(var(--u) * 26)/1.2 'Fredoka',sans-serif;color:#2A2018}
 .ukrow{display:flex;align-items:center;gap:calc(var(--u) * 30)}
@@ -389,13 +395,17 @@ img.char{position:absolute;display:block;pointer-events:none;user-select:none;-w
 @keyframes stPulse{0%,100%{box-shadow:0 .55cqw 0 rgba(0,0,0,.22),0 1.1cqw 1.8cqw rgba(60,25,5,.28),0 0 0 0 rgba(255,214,90,.7)}50%{box-shadow:0 .55cqw 0 rgba(0,0,0,.22),0 1.1cqw 1.8cqw rgba(60,25,5,.28),0 0 0 1.4cqw rgba(255,214,90,0)}}
 
 /* kontrol */
-#ovStory .stsegs{position:absolute;left:0;right:0;top:0;z-index:50;height:.9cqw;display:flex;gap:.2cqw;background:rgba(0,0,0,.25)}
-#ovStory .stsegs i{position:relative;flex:var(--w) 0 0;background:rgba(255,255,255,.18);overflow:hidden}
-#ovStory .stsegs i b{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(0);background:var(--gold)}
+/* BUG-002 validasi: garis waktu cerita = pita bulat di atas, sejajar tombol (bukan garis tipis di tepi layar) */
+#ovStory .stsegs{position:absolute;left:12.5%;right:36%;top:3.95cqw;z-index:50;height:1.15cqw;display:flex;gap:.28cqw;padding:.28cqw;border-radius:2cqw;background:rgba(60,30,10,.38);box-shadow:0 .25cqw .8cqw rgba(40,20,5,.25), inset 0 0 0 .12cqw rgba(255,255,255,.35)}
+#ovStory .stsegs i{position:relative;flex:var(--w) 0 0;background:rgba(255,246,228,.55);overflow:hidden;border-radius:1cqw}
+#ovStory .stsegs i b{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(#FFE07A,#E9A92A);border-radius:1cqw}
 #ovStory .stctl{position:absolute;right:1.6cqw;top:2.2cqw;z-index:50;display:flex;gap:.9cqw;align-items:center}
 #ovStory .stctl .rb{width:4.6cqw;height:4.6cqw;background:rgba(252,231,214,.94)}
 #ovStory .stctl .rb svg{width:52%;height:52%}
-#ovStory .stctl .rb[aria-pressed="true"]{background:#9CD3E1}
+#ovStory .stctl .rb .ioff{display:none}
+#ovStory .stctl .rb[aria-pressed="true"] .ion{display:none}
+#ovStory .stctl .rb[aria-pressed="true"] .ioff{display:block}
+#ovStory .stctl .rb[aria-pressed="true"]{color:#B83A2A}   /* BUG-013: suara mati = ikon speaker dicoret, bukan sorotan biru */
 #ovStory .stctl .skipS{background:rgba(252,231,214,.94);border:0;border-radius:99px;font:700 1.9cqw/1 'Fredoka',sans-serif;color:var(--wood);padding:1.1cqw 2cqw 1.2cqw;cursor:pointer;box-shadow:0 .3cqw 0 rgba(0,0,0,.2);transition:transform .2s}
 #ovStory .stctl .skipS:hover{transform:translateY(-.2cqw) scale(1.04)}
 #ovStory .stctl .skipS:focus-visible{outline:.45cqw solid #fff;outline-offset:.3cqw}
@@ -504,7 +514,9 @@ img.char{position:absolute;display:block;pointer-events:none;user-select:none;-w
 #ovStory .st48n{display:none;position:absolute;left:30%;right:30%;top:45%;text-align:center;font:600 1.8cqw/1.3 'Fredoka',sans-serif;color:#5E3519;background:rgba(251,246,236,.9);border-radius:1.2cqw;padding:1cqw 1.6cqw}
 #ovStory.nocam .st48n{display:block}
 /* 28.jpg: kartu labirin Aji Saka (menutup judul contoh dan tombol SKIP) */
-#ovStory .stgi.g28{left:44%;top:24%;width:46.5%;height:66%;background:#FCE7D2;border-radius:0 1.6cqw 1.6cqw 0}
+#ovStory .stgi.g28{left:44%;top:24%;width:46.5%;height:66%;background:#FDE9D5;border-radius:0 1.6cqw 1.6cqw 0}
+/* BUG-003 validasi: kartu teks menutupi moncong kuda -> moncong digambar ulang di atas kartu (potongan gambar yang sama) */
+#ovStory .stgi.g28::before{content:'';position:absolute;left:-94.624%;top:-36.364%;width:215.054%;height:151.515%;background:url(cerita/img/st28.webp) 0 0/100% 100% no-repeat;clip-path:polygon(41.5% 45%,43.4% 45.6%,44.6% 51%,45.6% 54.5%,45.7% 60.5%,44.6% 63.5%,41.5% 63.5%);pointer-events:none}
 #ovStory .stgi.g28 .sgt{font-size:4.2cqw}
 /* adegan yang teksnya sudah tampil di plat: subtitle bawah disembunyikan */
 #ovStory.nocap .stcap{opacity:0!important}
@@ -679,7 +691,7 @@ img.char{position:absolute;display:block;pointer-events:none;user-select:none;-w
     <div class="stctl">
       <button class="rb" id="stPlay" type="button" aria-label="Jeda cerita"></button>
       <button class="rb" id="stNext" type="button" aria-label="Adegan berikutnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4 L16 12 L5 20Z M15 4h3v16h-3z" fill="currentColor"/></svg></button>
-      <button class="rb" id="stMute" type="button" aria-pressed="false" aria-label="Matikan suara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <button class="rb" id="stMute" type="button" aria-pressed="false" aria-label="Matikan suara"><svg class="ion" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="ioff" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
       <button class="skipS" id="stSkip" type="button">Lewati cerita ›</button>
     </div>
     <div class="word" id="stWord" aria-live="assertive"></div>
@@ -721,6 +733,7 @@ img.char{position:absolute;display:block;pointer-events:none;user-select:none;-w
 
   <div class="ov uk" id="ovUkir" hidden data-mode="card">
     <img class="ukbg" id="ukBg" alt="">
+    <div class="ukmk" id="ukMk" aria-hidden="true"></div>
     <div class="ukstone" id="ukStone" aria-hidden="true"></div>
     <div class="ukcard" id="ukCard"><b class="aksara" id="ukG">ꦲ</b><p id="ukT">Kita telah menulis aksara Ha</p>
       <div class="ukrow"><button class="ukb back" id="ukBack" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-7l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button><button class="ukb snd" id="ukSnd" type="button" aria-label="Dengar bunyi aksara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button class="ukb next" id="ukNext" type="button">Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-7l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><button class="linkbtn ukcskip" id="ukSkipAll" type="button">Lewati mengukir ›</button></div>
@@ -812,7 +825,7 @@ const S = {
   settings: { voice: true, music: true, sfx: true, auto: true, decor: true, timer: true }, saved: { done: {}, epi: 0, uk: 0 }, ukMode: false, audio: null
 };
 
-const BAKED = {"ha":[[0.1285,0.9034,0],[0.0424,0.6314,0],[0.0411,0.2779,0],[0.1507,0.0906,0],[0.2591,0.2628,0],[0.2682,0.6012,0],[0.3139,0.8822,0],[0.4706,0.8792,0],[0.515,0.5952,0],[0.5202,0.2416,0],[0.6129,0.1026,0],[0.7187,0.2296,0],[0.7239,0.5891,0],[0.7304,0.9004,0],[0.7605,0.1963,1],[0.848,0.0996,1],[0.9341,0.2235,1],[0.9381,0.6012,1],[0.942,0.9064,1]],"na":[[0.2069,0.8893,0],[0.125,0.7207,0],[0.1314,0.2425,0],[0.2415,0.0923,0],[0.3545,0.3452,0],[0.3595,0.6379,0],[0.3595,0.8954,0],[0.4287,0.5307,1],[0.6137,0.5582,1],[0.7288,0.6947,1],[0.7062,0.8556,1],[0.5883,0.897,1],[0.5374,0.7544,1],[0.5381,0.4096,1],[0.6052,0.1781,1],[0.7366,0.1076,1],[0.863,0.2011,1],[0.9054,0.4172,1],[0.911,0.6579,1],[0.9153,0.8847,1]],"ra":[[0.1455,0.3264,0],[0.0762,0.0685,0],[0.3623,0.1544,0],[0.3623,0.4355,0],[0.2468,0.7133,0],[0.3623,0.829,0],[0.5506,0.829,0],[0.5773,0.5248,0],[0.6519,0.1544,0],[0.8598,0.1544,0],[0.9238,0.5248,0],[0.9238,0.829,0]],"ka":[[0.1198,0.8519,0],[0.0599,0.4595,0],[0.1198,0.1353,0],[0.263,0.4595,0],[0.263,0.8519,0],[0.4089,0.5448,1],[0.5859,0.724,1],[0.4401,0.8519,1],[0.4922,0.1353,1],[0.7474,0.276,1],[0.7474,0.8519,1],[0.862,0.1353,2],[0.9505,0.4595,2],[0.9505,0.8519,2]],"da":[[0.1432,0.8644,0],[0.0703,0.6267,0],[0.1068,0.1392,0],[0.388,0.1392,0],[0.2839,0.5053,0],[0.3203,0.8644,0],[0.5286,0.6267,0],[0.7214,0.6267,0],[0.6276,0.8644,0],[0.5755,0.2729,0],[0.8359,0.1392,0],[0.9245,0.6267,0],[0.9245,0.8644,0]],"ta":[[0.0833,0.7985,0],[0.0833,0.1603,0],[0.2578,0.2097,0],[0.2891,0.7985,0],[0.5703,0.7985,0],[0.4401,0.1603,0],[0.6849,0.1603,0],[0.737,0.4753,0],[0.737,0.8644,0],[0.8724,0.1603,1],[0.9453,0.4753,1],[0.9453,0.8644,1]],"sa":[[0.1354,0.8464,0],[0.0651,0.566,0],[0.1354,0.2013,0],[0.4036,0.2013,0],[0.4297,0.8464,0],[0.2786,0.7694,0],[0.4036,0.566,0],[0.6745,0.8464,0],[0.7161,0.2636,0],[0.9323,0.2013,0],[0.9323,0.8464,0]],"wa":[[0.1589,0.8761,0],[0.0755,0.5354,0],[0.1328,0.134,0],[0.3255,0.2723,0],[0.3932,0.8761,0],[0.6849,0.8086,0],[0.6849,0.3634,0],[0.5964,0.134,0],[0.8828,0.134,0],[0.9245,0.8761,0]],"la":[[0.1224,0.858,0],[0.0599,0.5,0],[0.1484,0.1243,0],[0.2734,0.3132,0],[0.2734,0.858,0],[0.388,0.1243,1],[0.487,0.5,1],[0.5286,0.858,1],[0.7057,0.858,1],[0.7839,0.1243,1],[0.9427,0.3132,1],[0.9427,0.858,1]],"dha":[[0.1276,0.8811,0],[0.0651,0.5871,0],[0.0964,0.1653,0],[0.2682,0.1653,0],[0.3099,0.8134,0],[0.4714,0.8134,0],[0.5026,0.5871,0],[0.6068,0.8811,0],[0.7161,0.5871,0],[0.7682,0.1653,0],[0.9375,0.2853,0],[0.9375,0.8811,0]],"nya":[[0.0911,0.8763,0],[0.0495,0.4631,0],[0.0911,0.1701,0],[0.2109,0.1701,0],[0.2474,0.8763,0],[0.4036,0.8763,0],[0.3464,0.4631,1],[0.3464,0.1701,1],[0.4505,0.1701,1],[0.5495,0.1701,1],[0.612,0.4631,1],[0.612,0.8763,1],[0.7422,0.1701,2],[0.7786,0.8763,2],[0.888,0.1701,3],[0.9505,0.5812,3],[0.9505,0.8763,3]],"ga":[[0.1449,0.6042,0],[0.0765,0.2966,0],[0.2554,0.1346,0],[0.3553,0.5298,0],[0.3553,0.872,0],[0.3869,0.2222,0],[0.5658,0.1346,0],[0.6394,0.5298,0],[0.6394,0.872,0],[0.7289,0.1346,0],[0.9235,0.2222,0],[0.9235,0.872,0]]};                 // urutan bintang resmi dari editor (diisi dari hasil editor)
+const BAKED = {"ha":[[0.1285,0.9034,0],[0.0424,0.6314,0],[0.0411,0.2779,0],[0.1507,0.0906,0],[0.2591,0.2628,0],[0.2682,0.6012,0],[0.3139,0.8822,0],[0.4706,0.8792,0],[0.515,0.5952,0],[0.5202,0.2416,0],[0.6129,0.1026,0],[0.7187,0.2296,0],[0.7239,0.5891,0],[0.7304,0.9004,0],[0.7605,0.1963,1],[0.848,0.0996,1],[0.9341,0.2235,1],[0.9381,0.6012,1],[0.942,0.9064,1]],"na":[[0.2069,0.8893,0],[0.125,0.7207,0],[0.1314,0.2425,0],[0.2415,0.0923,0],[0.3545,0.3452,0],[0.3595,0.6379,0],[0.3595,0.8954,0],[0.4287,0.5307,1],[0.6137,0.5582,1],[0.7288,0.6947,1],[0.7062,0.8556,1],[0.5883,0.897,1],[0.5374,0.7544,1],[0.5381,0.4096,1],[0.6052,0.1781,1],[0.7366,0.1076,1],[0.863,0.2011,1],[0.9054,0.4172,1],[0.911,0.6579,1],[0.9153,0.8847,1]],"ca":[[0.2,0.88,0],[0.08,0.62,0],[0.12,0.25,0],[0.3,0.08,0],[0.46,0.28,0],[0.46,0.62,0],[0.4,0.9,0],[0.28,0.76,0],[0.36,0.58,0],[0.52,0.58,0],[0.6,0.78,0],[0.68,0.92,0],[0.755,0.65,0],[0.74,0.35,0],[0.66,0.13,0],[0.8,0.1,0],[0.935,0.25,0],[0.935,0.58,0],[0.935,0.92,0]],"ra":[[0.1455,0.3264,0],[0.0762,0.0685,0],[0.3623,0.1544,0],[0.3623,0.4355,0],[0.2468,0.7133,0],[0.3623,0.829,0],[0.5506,0.829,0],[0.5773,0.5248,0],[0.6519,0.1544,0],[0.8598,0.1544,0],[0.9238,0.5248,0],[0.9238,0.829,0]],"ka":[[0.1198,0.8519,0],[0.0599,0.4595,0],[0.1198,0.1353,0],[0.263,0.4595,0],[0.263,0.8519,0],[0.4089,0.5448,1],[0.5859,0.724,1],[0.4401,0.8519,1],[0.4922,0.1353,1],[0.7474,0.276,1],[0.7474,0.8519,1],[0.862,0.1353,2],[0.9505,0.4595,2],[0.9505,0.8519,2]],"da":[[0.1432,0.8644,0],[0.0703,0.6267,0],[0.1068,0.1392,0],[0.388,0.1392,0],[0.2839,0.5053,0],[0.3203,0.8644,0],[0.5286,0.6267,0],[0.7214,0.6267,0],[0.6276,0.8644,0],[0.5755,0.2729,0],[0.8359,0.1392,0],[0.9245,0.6267,0],[0.9245,0.8644,0]],"ta":[[0.0833,0.7985,0],[0.0833,0.1603,0],[0.2578,0.2097,0],[0.2891,0.7985,0],[0.5703,0.7985,0],[0.4401,0.1603,0],[0.6849,0.1603,0],[0.737,0.4753,0],[0.737,0.8644,0],[0.8724,0.1603,1],[0.9453,0.4753,1],[0.9453,0.8644,1]],"sa":[[0.1354,0.8464,0],[0.0651,0.566,0],[0.1354,0.2013,0],[0.4036,0.2013,0],[0.4297,0.8464,0],[0.2786,0.7694,0],[0.4036,0.566,0],[0.6745,0.8464,0],[0.7161,0.2636,0],[0.9323,0.2013,0],[0.9323,0.8464,0]],"wa":[[0.1589,0.8761,0],[0.0755,0.5354,0],[0.1328,0.134,0],[0.3255,0.2723,0],[0.3932,0.8761,0],[0.6849,0.8086,0],[0.6849,0.3634,0],[0.5964,0.134,0],[0.8828,0.134,0],[0.9245,0.8761,0]],"la":[[0.1224,0.858,0],[0.0599,0.5,0],[0.1484,0.1243,0],[0.2734,0.3132,0],[0.2734,0.858,0],[0.388,0.1243,1],[0.487,0.5,1],[0.5286,0.858,1],[0.7057,0.858,1],[0.7839,0.1243,1],[0.9427,0.3132,1],[0.9427,0.858,1]],"pa":[[0.2,0.93,0],[0.08,0.65,0],[0.1,0.22,0],[0.23,0.1,0],[0.355,0.25,0],[0.37,0.6,0],[0.42,0.89,0],[0.55,0.89,0],[0.655,0.6,0],[0.66,0.25,0],[0.8,0.1,0],[0.92,0.3,0],[0.925,0.65,0],[0.925,0.95,0]],"dha":[[0.1276,0.8811,0],[0.0651,0.5871,0],[0.0964,0.1653,0],[0.2682,0.1653,0],[0.3099,0.8134,0],[0.4714,0.8134,0],[0.5026,0.5871,0],[0.6068,0.8811,0],[0.7161,0.5871,0],[0.7682,0.1653,0],[0.9375,0.2853,0],[0.9375,0.8811,0]],"ja":[[0.2,0.93,0],[0.08,0.65,0],[0.1,0.22,0],[0.23,0.1,0],[0.355,0.25,0],[0.36,0.6,0],[0.42,0.89,0],[0.52,0.87,0],[0.54,0.6,0],[0.56,0.33,0],[0.66,0.12,0],[0.82,0.07,0],[0.95,0.13,0],[0.8,0.31,0],[0.66,0.47,0],[0.8,0.57,0],[0.91,0.7,0],[0.92,0.93,0]],"ya":[[0.15,0.93,0],[0.06,0.62,0],[0.08,0.28,0],[0.17,0.12,0],[0.24,0.3,0],[0.24,0.62,0],[0.33,0.9,0],[0.41,0.62,0],[0.41,0.3,0],[0.5,0.12,0],[0.595,0.3,0],[0.595,0.62,0],[0.68,0.9,0],[0.77,0.62,0],[0.77,0.3,0],[0.86,0.12,0],[0.945,0.32,0],[0.945,0.62,0],[0.945,0.93,0]],"nya":[[0.0911,0.8763,0],[0.0495,0.4631,0],[0.0911,0.1701,0],[0.2109,0.1701,0],[0.2474,0.8763,0],[0.4036,0.8763,0],[0.3464,0.4631,1],[0.3464,0.1701,1],[0.4505,0.1701,1],[0.5495,0.1701,1],[0.612,0.4631,1],[0.612,0.8763,1],[0.7422,0.1701,2],[0.7786,0.8763,2],[0.888,0.1701,3],[0.9505,0.5812,3],[0.9505,0.8763,3]],"ma":[[0.21,0.93,0],[0.07,0.62,0],[0.09,0.25,0],[0.22,0.1,0],[0.38,0.1,0],[0.5,0.12,0],[0.35,0.3,0],[0.46,0.5,0],[0.32,0.66,0],[0.4,0.91,0],[0.56,0.91,0],[0.66,0.7,0],[0.65,0.35,0],[0.79,0.08,0],[0.925,0.3,0],[0.925,0.65,0],[0.925,0.95,0]],"ga":[[0.1449,0.6042,0],[0.0765,0.2966,0],[0.2554,0.1346,0],[0.3553,0.5298,0],[0.3553,0.872,0],[0.3869,0.2222,0],[0.5658,0.1346,0],[0.6394,0.5298,0],[0.6394,0.872,0],[0.7289,0.1346,0],[0.9235,0.2222,0],[0.9235,0.872,0]],"ba":[[0.18,0.95,0],[0.065,0.62,0],[0.08,0.28,0],[0.18,0.1,0],[0.28,0.3,0],[0.3,0.62,0],[0.37,0.9,0],[0.46,0.9,0],[0.52,0.88,0],[0.485,0.7,0],[0.46,0.47,1],[0.37,0.34,1],[0.4,0.13,1],[0.48,0.08,1],[0.56,0.22,1],[0.64,0.1,1],[0.74,0.3,1],[0.74,0.62,1],[0.74,0.94,1],[0.79,0.18,2],[0.87,0.1,2],[0.945,0.3,2],[0.945,0.62,2],[0.945,0.94,2]],"tha":[[0.2,0.79,0],[0.07,0.55,0],[0.09,0.2,0],[0.2,0.06,0],[0.3,0.22,0],[0.3,0.5,0],[0.38,0.74,0],[0.47,0.6,0],[0.57,0.5,0],[0.66,0.6,0],[0.58,0.75,0],[0.47,0.87,0],[0.56,0.96,0],[0.68,0.9,0],[0.6,0.38,1],[0.49,0.3,1],[0.53,0.08,1],[0.69,0.2,1],[0.8,0.06,1],[0.93,0.25,1],[0.93,0.52,1],[0.93,0.78,1]],"nga":[[0.2,0.95,0],[0.07,0.62,0],[0.09,0.25,0],[0.2,0.08,0],[0.32,0.28,0],[0.33,0.6,0],[0.4,0.89,0],[0.53,0.9,0],[0.64,0.9,0],[0.6,0.76,0],[0.56,0.66,0],[0.58,0.47,1],[0.47,0.36,1],[0.5,0.12,1],[0.6,0.05,1],[0.7,0.2,1],[0.82,0.07,1],[0.93,0.25,1],[0.93,0.6,1],[0.93,0.95,1]]};                 // urutan bintang resmi dari editor (diisi dari hasil editor)
 const ORDER_KEY = 'dolanGerak.nulisAksara.urutan.v1';
 /* versi game yang terbit: false. Editor urutan bintang (file terpisah, di luar web): true */
 const EDITOR_ONLY = /*__EDITOR_ONLY__*/false;
@@ -1152,6 +1165,107 @@ function placeStars(op) {
   });
   return { stars: out, keep: keep };
 }
+/* ===== Jalur tulis di dalam badan huruf (revisi 1 Des: BUG-004/005/007/008 validasi) =====
+   Grid 2 px. Jalur antar bintang dicari di DALAM huruf (lebih suka bagian tengah goresan),
+   jadi garis panduan dan cat mengikuti lengkung huruf dan tidak memotong keluar. */
+function glyphGrid(alpha) {
+  const gw = W >> 1, gh = H >> 1, n = gw * gh, m = new Uint8Array(n), any = new Uint8Array(n), dt = new Float32Array(n);
+  for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) {
+    const o = ((y * 2) * W + x * 2) * 4 + 3, a = Math.max(alpha[o], alpha[o + 4], alpha[o + W * 4], alpha[o + W * 4 + 4]), c = alpha[((y * 2 + 1) * W + x * 2 + 1) * 4 + 3];
+    if (c > 110) m[y * gw + x] = 1; if (a > 8) any[y * gw + x] = 1;
+  }
+  for (let i = 0; i < n; i++) dt[i] = m[i] ? 1e6 : 0;
+  for (let y = 1; y < gh - 1; y++) for (let x = 1; x < gw - 1; x++) { const i = y * gw + x; if (!m[i]) continue; dt[i] = Math.min(dt[i], dt[i - 1] + 1, dt[i - gw] + 1, dt[i - gw - 1] + 1.414, dt[i - gw + 1] + 1.414); }
+  for (let y = gh - 2; y > 0; y--) for (let x = gw - 2; x > 0; x--) { const i = y * gw + x; if (!m[i]) continue; dt[i] = Math.min(dt[i], dt[i + 1] + 1, dt[i + gw] + 1, dt[i + gw + 1] + 1.414, dt[i + gw - 1] + 1.414); }
+  return { gw: gw, gh: gh, m: m, any: any, dt: dt };
+}
+function snapCell(G, x, y) {          /* bintang di luar huruf / terlalu di tepi -> geser ke tengah goresan terdekat */
+  const gw = G.gw, cx = Math.max(0, Math.min(gw - 1, Math.round((x - 1) / 2))), cy = Math.max(0, Math.min(G.gh - 1, Math.round((y - 1) / 2))), c0 = cy * gw + cx;
+  if (G.m[c0] && G.dt[c0] >= 4) return c0;
+  let best = c0, bs = -1e9;
+  for (let dy = -22; dy <= 22; dy++) for (let dx = -22; dx <= 22; dx++) {
+    const xx = cx + dx, yy = cy + dy; if (xx < 0 || yy < 0 || xx >= gw || yy >= G.gh) continue;
+    const i = yy * gw + xx; if (!G.m[i]) continue; const sc = Math.min(G.dt[i], 9) - 0.55 * Math.hypot(dx, dy); if (sc > bs) { bs = sc; best = i; }
+  }
+  return best;
+}
+function gridPath(G, a, b) {           /* A* di dalam huruf, mahal di dekat tepi -> jalur di tengah goresan */
+  const gw = G.gw, ax = a % gw, ay = (a / gw) | 0, bx = b % gw, by = (b / gw) | 0, M = 40;
+  const x0 = Math.max(0, Math.min(ax, bx) - M), x1 = Math.min(gw - 1, Math.max(ax, bx) + M), y0 = Math.max(0, Math.min(ay, by) - M), y1 = Math.min(G.gh - 1, Math.max(ay, by) + M);
+  const rw = x1 - x0 + 1, rh = y1 - y0 + 1, N = rw * rh, dist = new Float32Array(N).fill(1e9), par = new Int32Array(N).fill(-1), shut = new Uint8Array(N);
+  let hv = new Float32Array(4096), hi = new Int32Array(4096), hn = 0;
+  const push = function (v, i) { if (hn >= hv.length) { const v2 = new Float32Array(hv.length * 2), i2 = new Int32Array(hv.length * 2); v2.set(hv); i2.set(hi); hv = v2; hi = i2; } let k = hn++; while (k) { const p = (k - 1) >> 1; if (hv[p] <= v) break; hv[k] = hv[p]; hi[k] = hi[p]; k = p; } hv[k] = v; hi[k] = i; };
+  const pop = function () { const top = hi[0], lv = hv[--hn], li = hi[hn]; let k = 0; for (;;) { const l = 2 * k + 1; if (l >= hn) break; const r = l + 1, m = r < hn && hv[r] < hv[l] ? r : l; if (hv[m] >= lv) break; hv[k] = hv[m]; hi[k] = hi[m]; k = m; } hv[k] = lv; hi[k] = li; return top; };
+  const la = (ay - y0) * rw + ax - x0, lb = (by - y0) * rw + bx - x0;
+  dist[la] = 0; push(Math.hypot(ax - bx, ay - by), la);
+  const DX = [1, -1, 0, 0, 1, 1, -1, -1], DY = [0, 0, 1, -1, 1, -1, 1, -1], DC = [1, 1, 1, 1, 1.414, 1.414, 1.414, 1.414];
+  while (hn) {
+    const li = pop(); if (shut[li]) continue; shut[li] = 1; if (li === lb) break;
+    const lx = li % rw, ly = (li / rw) | 0, d = dist[li];
+    for (let k = 0; k < 8; k++) {
+      const nx = lx + DX[k], ny = ly + DY[k]; if (nx < 0 || ny < 0 || nx >= rw || ny >= rh) continue;
+      const lj = ny * rw + nx; if (shut[lj]) continue; const gj = (ny + y0) * gw + nx + x0; if (!G.m[gj] && lj !== lb) continue;
+      const nd = d + DC[k] * (1 + 6 / (1 + G.dt[gj])); if (nd < dist[lj]) { dist[lj] = nd; par[lj] = li; push(nd + Math.hypot(nx + x0 - bx, ny + y0 - by), lj); }
+    }
+  }
+  if (dist[lb] >= 1e9) return null;
+  const out = []; for (let li = lb; li !== -1 && out.length < 20000; li = par[li]) out.push(((li / rw) | 0) * gw + y0 * gw + (li % rw) + x0);
+  return out.reverse();
+}
+function routeStars(G, stars) {        /* bintang (urutan editor/otomatis) -> titik jalur (op) yang menempel di badan huruf */
+  const gw = G.gw, op = [], keep = [], out = []; let ids = null, prev = null, curRun = null;
+  const cellXY = function (i) { return { x: (i % gw) * 2 + 1, y: ((i / gw) | 0) * 2 + 1 }; };
+  stars.forEach(function (s0) {
+    const c = snapCell(G, s0.x, s0.y), p = cellXY(c), s = { x: p.x, y: p.y, run: s0.run, must: true, cell: c };
+    if (s0.run !== curRun) { curRun = s0.run; ids = []; keep.push(ids); prev = null; }
+    if (prev) {
+      let pts = null; const path = gridPath(G, prev.cell, c), eu = Math.hypot(p.x - prev.x, p.y - prev.y);
+      if (path && path.length > 1) {
+        let raw = path.map(cellXY); for (let pass = 0; pass < 2; pass++) raw = raw.map(function (q, k) { if (!k || k === raw.length - 1) return q; const a = raw[Math.max(0, k - 2)], b = raw[Math.min(raw.length - 1, k + 2)]; return { x: (a.x + 2 * q.x + b.x) / 4, y: (a.y + 2 * q.y + b.y) / 4 }; });
+        let len = 0; for (let k = 1; k < raw.length; k++) len += Math.hypot(raw[k].x - raw[k - 1].x, raw[k].y - raw[k - 1].y);
+        if (len <= 2.6 * eu + 40) pts = raw;
+      }
+      if (!pts) { const n = Math.max(2, Math.ceil(eu / 2)); pts = []; for (let k = 0; k <= n; k++) pts.push({ x: prev.x + (p.x - prev.x) * k / n, y: prev.y + (p.y - prev.y) * k / n }); }
+      let acc = 0, last = pts[0];                    /* titik jalur tiap ~4 px */
+      for (let k = 1; k < pts.length - 1; k++) { acc += Math.hypot(pts[k].x - last.x, pts[k].y - last.y); last = pts[k]; if (acc >= 4) { acc = 0; ids.push(op.length); op.push({ x: pts[k].x, y: pts[k].y, run: keep.length - 1 }); } }
+    }
+    ids.push(op.length); op.push({ x: p.x, y: p.y, run: keep.length - 1 }); s.oi = op.length - 1; s.run = keep.length - 1; out.push(s); prev = s;
+  });
+  return { op: op, stars: out, keep: keep.filter(function (k) { return k.length > 1; }) };
+}
+function buildReveal(G, op) {          /* setiap titik huruf "milik" titik jalur terdekat (diukur di dalam huruf) */
+  const gw = G.gw, n = gw * G.gh, lab = new Int32Array(n).fill(-1), dist = new Float32Array(n).fill(1e9);
+  /* Dijkstra banyak sumber (8 arah) di dalam huruf -> batas warna halus, tidak bergerigi */
+  let hv = new Float32Array(1 << 14), hi = new Int32Array(1 << 14), hn = 0;
+  const push = function (v, i) { if (hn >= hv.length) { const v2 = new Float32Array(hv.length * 2), i2 = new Int32Array(hv.length * 2); v2.set(hv); i2.set(hi); hv = v2; hi = i2; } let k = hn++; while (k) { const p = (k - 1) >> 1; if (hv[p] <= v) break; hv[k] = hv[p]; hi[k] = hi[p]; k = p; } hv[k] = v; hi[k] = i; };
+  const pop = function () { const top = hi[0], lv = hv[--hn], li = hi[hn]; let k = 0; for (;;) { const l = 2 * k + 1; if (l >= hn) break; const r = l + 1, m = r < hn && hv[r] < hv[l] ? r : l; if (hv[m] >= lv) break; hv[k] = hv[m]; hi[k] = hi[m]; k = m; } hv[k] = lv; hi[k] = li; return top; };
+  op.forEach(function (o, k) { const c = Math.max(0, Math.min(n - 1, ((o.y - 1) >> 1) * gw + ((o.x - 1) >> 1))); if (G.any[c] && dist[c] > 0) { dist[c] = 0; lab[c] = k; push(0, c); } });
+  const DX = [1, -1, 0, 0, 1, 1, -1, -1], DY = [0, 0, 1, -1, 1, -1, 1, -1], DC = [1, 1, 1, 1, 1.414, 1.414, 1.414, 1.414];
+  while (hn) {
+    const d0 = hv[0], i = pop(); if (d0 > dist[i]) continue; const x = i % gw, y = (i / gw) | 0;
+    for (let k = 0; k < 8; k++) { const nx = x + DX[k], ny = y + DY[k]; if (nx < 0 || ny < 0 || nx >= gw || ny >= G.gh) continue; const j = ny * gw + nx; if (!G.any[j]) continue; const nd = d0 + DC[k]; if (nd < dist[j]) { dist[j] = nd; lab[j] = lab[i]; push(nd, j); } }
+  }
+  const L = op.length, start = new Int32Array(L + 1); for (let i = 0; i < n; i++) if (lab[i] >= 0) start[lab[i] + 1]++;
+  for (let k = 0; k < L; k++) start[k + 1] += start[k];
+  const fill = start.slice(), cells = new Int32Array(start[L]); for (let i = 0; i < n; i++) if (lab[i] >= 0) cells[fill[lab[i]]++] = i;
+  const hx = parseInt(S.color.slice(1), 16);
+  S.rv = { gw: gw, start: start, cells: cells, done: new Uint8Array(L), img: pctx.createImageData(W, H), rgb: [(hx >> 16) & 255, (hx >> 8) & 255, hx & 255] };
+}
+function drawGuide(pl) {               /* garis putus-putus mengikuti huruf + penghubung tipis saat pena diangkat */
+  gctx.save(); gctx.lineCap = 'round'; gctx.lineJoin = 'round';
+  gctx.strokeStyle = 'rgba(247,120,160,.95)'; gctx.lineWidth = 5; gctx.setLineDash([14, 12]);
+  pl.keep.forEach(function (ids) { gctx.beginPath(); ids.forEach(function (oi, n) { if (n) gctx.lineTo(S.op[oi].x, S.op[oi].y); else gctx.moveTo(S.op[oi].x, S.op[oi].y); }); gctx.stroke(); });
+  gctx.strokeStyle = 'rgba(255,255,255,.85)'; gctx.lineWidth = 3; gctx.setLineDash([2, 9]);
+  const st = pl.stars;
+  for (let k = 1; k < st.length; k++) {
+    if (st[k].run === st[k - 1].run) continue;
+    const a = st[k - 1], b = st[k], d = Math.hypot(b.x - a.x, b.y - a.y); if (d < 60) continue;
+    const ux = (b.x - a.x) / d, uy = (b.y - a.y) / d, sx = a.x + ux * 30, sy = a.y + uy * 30, ex = b.x - ux * 34, ey = b.y - uy * 34;
+    gctx.beginPath(); gctx.moveTo(sx, sy); gctx.lineTo(ex, ey); gctx.stroke();
+    gctx.setLineDash([]); gctx.beginPath(); gctx.moveTo(ex, ey); gctx.lineTo(ex - ux * 13 - uy * 8, ey - uy * 13 + ux * 8); gctx.moveTo(ex, ey); gctx.lineTo(ex - ux * 13 + uy * 8, ey - uy * 13 - ux * 8); gctx.stroke(); gctx.setLineDash([2, 9]);
+  }
+  gctx.restore();
+}
 function planFromOrder(pts, box) {      // urutan buatan editor -> jalur cat dan bintang
   const op = [], stars = [], keep = []; let ri = -1, curRun = null, ids = null, prev = null;
   pts.forEach(function (p) {
@@ -1163,7 +1277,7 @@ function planFromOrder(pts, box) {      // urutan buatan editor -> jalur cat dan
   return { op: op, stars: stars, keep: keep.filter(function (k) { return k.length > 1; }) };
 }
 async function buildLetter(i) {
-  S.idx = i; S.done = false; S.ready = false; S.got = 0; S.stars = []; S.op = []; S.hintUntil = 0; S.hints = 0; S.fullAt = 0; S.playMs = 0; S.particles = []; S.pq = []; S.pops = [];
+  S.idx = i; S.done = false; S.ready = false; S.got = 0; S.stars = []; S.op = []; S.rv = null; S.hintUntil = 0; S.hints = 0; S.fullAt = 0; S.playMs = 0; S.particles = []; S.pq = []; S.pops = [];
   clearTimeout(S.winTimer); clearTimeout(S.autoTimer);
   const g = LETTERS[i][0]; S.color = COLORS[i % COLORS.length];
   try { await document.fonts.load('700 120px AksaraJawa', g); } catch (e) { /* lanjut */ }
@@ -1194,39 +1308,49 @@ async function buildLetter(i) {
     S.op = []; pl = { stars: [], keep: [] };
   } else {
     const cu = getOrder(LETTERS[i][1]);
-    if (cu) { const pp = planFromOrder(cu, S.box); S.op = pp.op; pl = { stars: pp.stars, keep: pp.keep }; }
-    else { S.op = skeletonPath(alpha); pl = placeStars(S.op); }
+    let st;
+    if (cu) st = planFromOrder(cu, S.box).stars;
+    else { const sk = skeletonPath(alpha); st = placeStars(sk).stars; }
+    const G = glyphGrid(alpha); pl = routeStars(G, st); S.op = pl.op; buildReveal(G, S.op);
   }
   S.stars = pl.stars;
-  gctx.save(); gctx.strokeStyle = 'rgba(247,120,160,.95)'; gctx.lineWidth = 5; gctx.lineCap = 'round'; gctx.setLineDash([14, 12]);
-  pl.keep.forEach(function (ids) { gctx.beginPath(); ids.forEach(function (oi, n) { if (n) gctx.lineTo(S.op[oi].x, S.op[oi].y); else gctx.moveTo(S.op[oi].x, S.op[oi].y); }); gctx.stroke(); });
-  gctx.restore();
+  drawGuide(pl);
 
   $('aliveG').textContent = g;
   S.letterStartAt = S.lastGainAt = performance.now();
   S.handEver = TRK.some(function (t) { return t.has; });
   S.ready = S.stars.length >= 2; updateHud();
 }
-function paintRange(from, to, withDot) {
-  pctx.strokeStyle = pctx.fillStyle = S.color; pctx.lineWidth = FILLR * 2; pctx.lineCap = pctx.lineJoin = 'round';
-  pctx.beginPath(); for (let i = from; i <= to; i++) { if (i === from) pctx.moveTo(S.op[i].x, S.op[i].y); else pctx.lineTo(S.op[i].x, S.op[i].y); } pctx.stroke();
-  if (withDot) { pctx.beginPath(); pctx.arc(S.op[to].x, S.op[to].y, FILLR, 0, TAU); pctx.fill(); }
-  S.fillDirty = true;
+function paintRange(from, to) {          /* warnai PENUH bagian huruf milik titik jalur from..to (bukan garis tipis) */
+  const R = S.rv; if (!R) return;
+  const d = R.img.data, c = R.rgb; let x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1;
+  for (let l = Math.max(0, from); l <= to && l < R.done.length; l++) {
+    if (R.done[l]) continue; R.done[l] = 1;
+    for (let k = R.start[l]; k < R.start[l + 1]; k++) {
+      const ci = R.cells[k], gx = ci % R.gw, gy = (ci / R.gw) | 0, px = gx * 2, py = gy * 2;
+      for (let yy = 0; yy < 2; yy++) for (let xx = 0; xx < 2; xx++) { const o = ((py + yy) * W + px + xx) * 4; d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255; }
+      if (px < x0) x0 = px; if (py < y0) y0 = py; if (px > x1) x1 = px; if (py > y1) y1 = py;
+    }
+  }
+  if (x1 >= 0) { pctx.putImageData(R.img, 0, 0, x0, y0, x1 - x0 + 2, y1 - y0 + 2); S.fillDirty = true; }
 }
 function queueSeg(k) {                 // cat mengalir pelan dari bintang sebelumnya ke bintang ini
   const s = S.stars[k], p = S.stars[k - 1];
   const from = s.from !== undefined ? s.from : (p && p.run === s.run ? p.oi : s.oi);
   S.pq.push({ pos: from, to: s.oi });
-  paintRange(from, from, true);
+  paintRange(from, from);
 }
 function advancePaint() {
   for (let n = S.pq.length - 1; n >= 0; n--) {
-    const j = S.pq[n], nx = Math.min(j.to, j.pos + 5);
-    if (nx > j.pos) { paintRange(j.pos, nx, true); j.pos = nx; }
+    const j = S.pq[n], nx = Math.min(j.to, j.pos + 6);
+    if (nx > j.pos) { paintRange(j.pos, nx); j.pos = nx; }
     if (j.pos >= j.to) S.pq.splice(n, 1);
   }
 }
-function flushPaint() { S.pq.forEach(function (j) { paintRange(j.pos, j.to, true); }); S.pq = []; }
+function flushPaint() {
+  S.pq.forEach(function (j) { paintRange(j.pos, j.to); }); S.pq = [];
+  if (S.done) { pctx.drawImage(colCv, 0, 0); S.fillDirty = true; }      /* selesai: seluruh huruf berwarna, termasuk bagian kecil yang tidak dilewati jalur */
+}
 function updateFill() {
   fctx.globalCompositeOperation = 'source-over'; fctx.clearRect(0, 0, W, H); fctx.drawImage(paintCv, 0, 0);
   fctx.globalCompositeOperation = 'destination-in'; fctx.drawImage(maskCv, 0, 0); fctx.globalCompositeOperation = 'source-over'; S.fillDirty = false;
@@ -1241,13 +1365,8 @@ function takeStar(k) {
 function collect(t, now) {
   if (S.done || !S.ready || S.ui !== null) return;
   const R = LEVELS[S.level].R;
-  for (let look = 0; look < 2 && S.got + look < S.stars.length; look++) {
-    const s = S.stars[S.got + look];
-    if (Math.hypot(t.x - s.x, t.y - s.y) < R) {
-      const target = S.got + look; while (S.got <= target) takeStar(S.got);
-      S.lastGainAt = now; S.hintUntil = 0; checkGuide(); break;
-    }
-  }
+  const s = S.stars[S.got];               /* hanya bintang berikutnya: bintang sesudahnya tidak ikut terhitung walau tersentuh */
+  if (s && Math.hypot(t.x - s.x, t.y - s.y) < R) { takeStar(S.got); S.lastGainAt = now; S.hintUntil = 0; checkGuide(); }
   if (S.got >= S.stars.length) finish();
 }
 function setNum(id, text) { const el = $(id); if (el.textContent === text) return; el.textContent = text; el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
@@ -1507,7 +1626,7 @@ function glideTracks(now) {                       // gerak halus antar deteksi k
   for (let i = 0; i < TRK.length; i++) {
     const t = TRK[i]; if (!t.has || !t.smooth) continue;
     const dx = t.tx - t.x, dy = t.ty - t.y, d = Math.hypot(dx, dy); if (d < 0.5) continue;
-    const a = Math.min(0.85, 0.22 + d / 220);
+    const a = Math.min(0.9, 0.34 + d / 180);
     moveTrack(t, t.x + dx * a, t.y + dy * a, now, true);
   }
 }
@@ -1565,8 +1684,9 @@ function frame() {
     if (!S.done) drawStars(now);
     drawPops(now);
   }
-  if (u === 'ovBub') { bubStep(now); drawBubbles(now); }
+  if (u === 'ovBub') bubStep(now);
   if (framed) drawFrameTop();
+  if (u === 'ovBub') { ctx.save(); ctx.beginPath(); ctx.rect(WIN.x - 8, WIN.y - 8, WIN.w + 16, WIN.h + 16); ctx.clip(); drawBubbles(now); ctx.restore(); }   /* BUG-012: gelembung tidak tertutup rumput */
   if (u === 'ovSelfie' && S.selfie && S.selfie.phase === 'cam') drawSelfieDeco(ctx);
   drawParticles();
   dwellStep(now);
@@ -2178,7 +2298,11 @@ $('btnRetry').addEventListener('click', startCamera);
 $('btnErrPtr').addEventListener('click', startPointer);
 $('hMenu').addEventListener('click', function () { showOnly('ovPause'); });
 $('hHear').addEventListener('click', function () { letterVoice(LETTERS[S.idx][1]); });
-$('hFull').addEventListener('click', function () { try { if (document.fullscreenElement) document.exitFullscreen(); else stage.requestFullscreen(); } catch (e) { /* abaikan */ } });
+function toggleFull() { try { if (document.fullscreenElement) document.exitFullscreen(); else stage.requestFullscreen(); } catch (e) { /* abaikan */ } }
+$('hFull').addEventListener('click', toggleFull);
+document.addEventListener('keydown', function (e) {      /* BUG-001 validasi: tombol F untuk layar penuh, seperti game web pada umumnya */
+  if ((e.key === 'f' || e.key === 'F') && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '')) { e.preventDefault(); toggleFull(); }
+});
 $('btnResume').addEventListener('click', function () { showOnly(null); });
 $('btnPauseSel').addEventListener('click', function () { buildGrid(); showOnly('ovSelect'); });
 $('btnPauseSet').addEventListener('click', function () { syncSettings(); S.settingsFrom = 'ovPause'; showOnly('ovSettings'); });
@@ -2631,7 +2755,7 @@ function stLeafGo() {
 }
 function stEnter(i, how) {
   const prevI = ST.shown; ST.shown = i; const p = ST.P[i], el = ST.PEL[i], pe = prevI >= 0 ? ST.PEL[prevI] : null;
-  stStopVoices(); stHideCap(); ST.fired = {}; ST.leafIn = false;
+  stStopVoices(); stHideCap(); ST.fired = {}; ST.leafIn = false; stPrefetch(i);
   const en = how === 'seq' ? (p.enter || { t: 'cut' }) : { t: 'cut' }, d = en.d || 0;
   clearTimeout(ST.outT);
   ST.PEL.forEach(function (e, k) { e.classList.toggle('act', k === i || k === prevI); if (k !== i && k !== prevI) { e.style.transition = 'none'; e.style.opacity = 0; e.style.zIndex = 0; e.style.pointerEvents = 'none'; } });
@@ -2684,10 +2808,26 @@ function stRender() {
   if (ST.clock >= ST.TOTAL) stFinish();
   ST.segI.forEach(function (b, k) { b.style.transform = 'scaleX(' + (k < i ? 1 : (k === i ? Math.max(0, Math.min(1, local / ST.P[k].dur)) : 0)) + ')'; });
 }
+/* BUG-011 validasi: kalau suara baris yang sedang tampil belum siap (masih dimuat), jam cerita menunggu (maks 6 detik),
+   supaya suara narator tidak terlambat atau terlewat di koneksi lambat */
+function stVoiceHold(now) {
+  if (!S.settings.voice) { ST.waitSince = 0; return false; }
+  const i = stPanelAt(ST.clock), p = ST.P[i], local = ST.clock - ST.START[i];
+  const l = p.lines.find(function (q) { return local >= q.a && local < q.end; });
+  if (!l) { ST.waitSince = 0; return false; }
+  const a = stAud(l);
+  if (a.error || (a.readyState >= 3 && !a.seeking)) { ST.waitSince = 0; return false; }
+  if (a.readyState === 0 && a.networkState !== 2) { try { a.load(); } catch (e) { /* abaikan */ } }
+  if (!ST.waitSince) ST.waitSince = now;
+  return now - ST.waitSince < 6000;
+}
+function stPrefetch(i) {          /* muat dulu suara adegan ini dan dua adegan berikutnya */
+  for (let k = i; k < Math.min(ST.P.length, i + 3); k++) ST.P[k].lines.forEach(function (l) { const a = stAud(l); if (a.readyState === 0 && a.networkState !== 2) { try { a.load(); } catch (e) { /* abaikan */ } } });
+}
 function stStep(now) {
   const dt = Math.min(0.1, (now - ST.last) / 1000 || 0); ST.last = now;
   if (!ST.started) return;
-  if (ST.playing && !ST.gate && !ST.ended) {
+  if (ST.playing && !ST.gate && !ST.ended && !stVoiceHold(now)) {
     let nc = Math.min(ST.TOTAL, ST.clock + dt); const ci = stPanelAt(ST.clock), cp = ST.P[ci], lim = ST.START[ci] + cp.dur - 0.002;
     if (cp.btn && !ST.gateDone[ci] && nc >= lim) { nc = lim; ST.gate = true; }
     /* revisi 14 Nov: adegan 48 — foto bersama (hitung mundur, potret, unduh) bila kamera menyala */
@@ -2906,6 +3046,7 @@ function ukNext() {
 function ukMakna(r) {
   UK.step = 'makna'; UK.i = r * 5 + 4;
   showOnly('ovUkir'); $('ovUkir').dataset.mode = 'makna'; $('ukBg').src = ST_DIR + 'img/' + UK_ROWS[r].img + '.webp';
+  $('ukMk').innerHTML = LETTERS.slice(r * 5, r * 5 + 5).map(function (L) { return '<span><b>' + L[0] + '</b><em>' + L[1] + '</em></span>'; }).join('');
   ukStone((r + 1) * 5, -1);
   const id = S.stage;
   uiVoice(UK_ROWS[r].voices, function () { setTimeout(function () { if (S.stage === id && UK.step === 'makna') ukNext(); }, 1500); }, ukCap);
@@ -3157,7 +3298,7 @@ loadSaved(); S.level = 'besar'; S.settings.music = true; S.orders = EDITOR_ONLY 
 
 if (new URLSearchParams(location.search).has('debug')) {
   window.__aksaraDebug = {
-    cfg: CFG, S: S, go: { showFinal: function () { return showFinal(); }, startLesson: function () { return startLesson(); }, startBubbles: function () { return startBubbles(); }, startGood: function () { return startGood(); }, startSelfie: function () { return startSelfie(); }, startQuiz: function () { return startQuiz(); }, startStory: function (m) { return startStory(m || 'main', m === 'epi' ? storyBackToMenu : startUkir); }, startMaze: function (id) { S.mode = 'pointer'; return mzStart(id || 'dora', function () { showOnly('ovTitle'); }); }, ukCard: function (i) { S.ukMode = true; return ukCard(i); }, ukMakna: function (r) { S.ukMode = true; return ukMakna(r); }, startUkir: function () { return startUkir(); }, goGate: function () { return goGate(); } }, ST: ST, UK: UK, UV: UV, VOICE: VOICE, TM: TapakMusik, MZS: MZS, MUS: MUS, openEditor: openEditor, edAll: edAll,
+    cfg: CFG, S: S, go: { showFinal: function () { return showFinal(); }, startLesson: function () { return startLesson(); }, startBubbles: function () { return startBubbles(); }, startGood: function () { return startGood(); }, startSelfie: function () { return startSelfie(); }, startQuiz: function () { return startQuiz(); }, startStory: function (m) { return startStory(m || 'main', m === 'epi' ? storyBackToMenu : startUkir); }, startMaze: function (id) { S.mode = 'pointer'; return mzStart(id || 'dora', function () { showOnly('ovTitle'); }); }, ukCard: function (i) { S.ukMode = true; return ukCard(i); }, ukMakna: function (r) { S.ukMode = true; return ukMakna(r); }, startUkir: function () { return startUkir(); }, goGate: function () { return goGate(); } }, ST: ST, UK: UK, UV: UV, VOICE: VOICE, TM: TapakMusik, MZS: MZS, MUS: MUS, openEditor: openEditor, edAll: edAll, buildLetter: buildLetter,
     get spoken() { return V.log; },
     get stars() { return S.stars.map(function (s) { return { x: s.x, y: s.y, run: s.run }; }); },
     get items() { return S.items.map(function (i) { return { x: i.x, y: i.y, name: i.name }; }); },
