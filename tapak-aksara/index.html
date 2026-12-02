@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>/* pembaruan otomatis: cek version.txt di server; kalau versinya lebih baru dari halaman ini, muat ulang versi terbaru (tanpa Ctrl+Shift+R) */
-(function(){var B="20261201-140547-82f62a";if(location.protocol==="file:"||B.charAt(0)==="_")return;var u;try{u=new URL(location.href)}catch(e){return}
+(function(){var B="20261202-112116-10a6ce";if(location.protocol==="file:"||B.charAt(0)==="_")return;var u;try{u=new URL(location.href)}catch(e){return}
 fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();
 if(/^[0-9a-z-]{4,40}$/.test(v)&&v!==B&&u.searchParams.get("v")!==v){u.searchParams.set("v",v);location.replace(u.toString());}}).catch(function(){});})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -377,7 +377,9 @@ img.char{position:absolute;display:block;pointer-events:none;user-select:none;-w
 /* teks di bawah: satu suara satu waktu, kata yang sedang dibaca menyala */
 #ovStory .stcap{position:absolute;left:0;right:0;bottom:3.2cqw;z-index:40;display:flex;flex-direction:column;align-items:center;pointer-events:none;opacity:0;transform:translateY(1.4cqw);transition:opacity .28s,transform .45s cubic-bezier(.22,1,.36,1)}
 #ovStory .stcap.on{opacity:1;transform:none}
-#ovStory .stcap .sc{align-self:center;margin-bottom:-1.1cqw;z-index:2;background:var(--c);color:var(--cc,#fff);font:700 2cqw/1 'Fredoka',sans-serif;padding:.55cqw 1.6cqw .75cqw;border-radius:1.2cqw;transform:translateX(var(--sh,-30cqw))}
+/* revisi 2 Des: label nama selalu menempel di pojok kiri atas kotak dialog, berapa pun lebar kotaknya */
+#ovStory .stcap .capw{display:flex;flex-direction:column;align-items:flex-start;max-width:86cqw}
+#ovStory .stcap .sc{align-self:flex-start;margin:0 0 -1.1cqw 2.4cqw;position:relative;z-index:2;background:var(--c);color:var(--cc,#fff);font:700 2cqw/1 'Fredoka',sans-serif;padding:.55cqw 1.6cqw .75cqw;border-radius:1.2cqw}
 #ovStory .stcap .plate{display:flex;align-items:center;gap:1.8cqw;max-width:86cqw;background:rgba(27,39,48,.92);border:.4cqw solid var(--c);border-radius:2.2cqw;padding:1.7cqw 3cqw 1.7cqw 2cqw;box-shadow:0 .6cqw 0 rgba(0,0,0,.25)}
 #ovStory .stcap .av{flex:none;width:7.4cqw;height:7.4cqw;border-radius:50%;border:.4cqw solid var(--c);background:var(--cream2) var(--img) center/cover;animation:stAv 2.6s ease-in-out infinite}
 @keyframes stAv{0%,100%{transform:translateY(0)}50%{transform:translateY(-.35cqw)}}
@@ -415,6 +417,11 @@ img.char{position:absolute;display:block;pointer-events:none;user-select:none;-w
 #stCream{z-index:55;background:#FCE7D6;opacity:0}
 #stNight{z-index:54;background:#1a2a55;opacity:0}
 #stBlack{z-index:56;background:#000;opacity:0;transition:opacity 1.1s}
+/* revisi 2 Des: penanda kecil saat gambar adegan masih dimuat (cerita menunggu, tidak tampil layar hitam kosong) */
+#ovStory .stwait{position:absolute;left:50%;bottom:4cqw;transform:translateX(-50%);z-index:57;display:flex;align-items:center;gap:1cqw;padding:.9cqw 1.8cqw;border-radius:3cqw;background:rgba(40,20,5,.72);color:#FFF3DF;font:600 1.6cqw/1 'Fredoka',sans-serif}
+#ovStory .stwait[hidden]{display:none}
+#ovStory .stwait i{width:1.8cqw;height:1.8cqw;border-radius:50%;border:.3cqw solid rgba(255,243,223,.35);border-top-color:#FFE07A;animation:stSpin .8s linear infinite}
+@keyframes stSpin{to{transform:rotate(360deg)}}
 #stLeaf{z-index:57;inset:0 -12%;background:linear-gradient(90deg,#2c6238,#3f8a4a 50%,#2c6238);transform:translateX(-112%)}
 #stLeaf s{position:absolute;display:block;border-radius:0 100% 0 100%;background:var(--c)}
 
@@ -514,9 +521,9 @@ img.char{position:absolute;display:block;pointer-events:none;user-select:none;-w
 #ovStory .st48n{display:none;position:absolute;left:30%;right:30%;top:45%;text-align:center;font:600 1.8cqw/1.3 'Fredoka',sans-serif;color:#5E3519;background:rgba(251,246,236,.9);border-radius:1.2cqw;padding:1cqw 1.6cqw}
 #ovStory.nocam .st48n{display:block}
 /* 28.jpg: kartu labirin Aji Saka (menutup judul contoh dan tombol SKIP) */
-#ovStory .stgi.g28{left:44%;top:24%;width:46.5%;height:66%;background:#FDE9D5;border-radius:0 1.6cqw 1.6cqw 0}
+#ovStory .stgi.g28{left:43.4%;top:24%;width:47.1%;height:66%;background:#FDE7D3;border-radius:0 1.6cqw 1.6cqw 0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 1.3cqw);mask-image:linear-gradient(90deg,transparent 0,#000 1.3cqw)}   /* 2 Des: warna = warna kartu di gambar (#FDE7D3), tepi kiri memudar -> tidak ada garis sambungan */
 /* BUG-003 validasi: kartu teks menutupi moncong kuda -> moncong digambar ulang di atas kartu (potongan gambar yang sama) */
-#ovStory .stgi.g28::before{content:'';position:absolute;left:-94.624%;top:-36.364%;width:215.054%;height:151.515%;background:url(cerita/img/st28.webp) 0 0/100% 100% no-repeat;clip-path:polygon(41.5% 45%,43.4% 45.6%,44.6% 51%,45.6% 54.5%,45.7% 60.5%,44.6% 63.5%,41.5% 63.5%);pointer-events:none}
+#ovStory .stgi.g28::before{content:'';position:absolute;left:-92.144%;top:-36.364%;width:212.314%;height:151.515%;background:url(cerita/img/st28.webp) 0 0/100% 100% no-repeat;clip-path:polygon(41.5% 45%,43.4% 45.6%,44.6% 51%,45.6% 54.5%,45.7% 60.5%,44.6% 63.5%,41.5% 63.5%);pointer-events:none}
 #ovStory .stgi.g28 .sgt{font-size:4.2cqw}
 /* adegan yang teksnya sudah tampil di plat: subtitle bawah disembunyikan */
 #ovStory.nocap .stcap{opacity:0!important}
@@ -686,7 +693,7 @@ img.char{position:absolute;display:block;pointer-events:none;user-select:none;-w
     <div class="stov" id="stLeaf"></div>
     <div class="stov" id="stCream"></div>
     <div class="stmark" id="stMark"></div>
-    <div class="stcap" id="stCap" aria-live="polite"><span class="sc" id="stChip"></span><div class="plate"><span class="av" id="stAv"></span><p id="stText"></p></div></div>
+    <div class="stcap" id="stCap" aria-live="polite"><div class="capw"><span class="sc" id="stChip"></span><div class="plate"><span class="av" id="stAv"></span><p id="stText"></p></div></div></div>
     <div class="stsegs" id="stSegs" aria-hidden="true"></div>
     <div class="stctl">
       <button class="rb" id="stPlay" type="button" aria-label="Jeda cerita"></button>
@@ -696,6 +703,7 @@ img.char{position:absolute;display:block;pointer-events:none;user-select:none;-w
     </div>
     <div class="word" id="stWord" aria-live="assertive"></div>
     <div class="stov" id="stBlack"></div>
+    <div class="stwait" id="stWait" hidden><i></i><span>Memuat gambar…</span></div>
     <div class="stload" id="stLoad" role="status" aria-live="polite">
       <div class="orn" aria-hidden="true"><svg class="o1" viewBox="0 0 100 100"><use href="#orn" width="100" height="100"/></svg><svg class="o2" viewBox="0 0 100 100"><use href="#orn" width="100" height="100"/></svg><svg class="o3" viewBox="0 0 100 100"><use href="#orn" width="100" height="100"/></svg></div>
       <h2 class="stwait">Menyiapkan cerita…</h2>
@@ -825,7 +833,7 @@ const S = {
   settings: { voice: true, music: true, sfx: true, auto: true, decor: true, timer: true }, saved: { done: {}, epi: 0, uk: 0 }, ukMode: false, audio: null
 };
 
-const BAKED = {"ha":[[0.1285,0.9034,0],[0.0424,0.6314,0],[0.0411,0.2779,0],[0.1507,0.0906,0],[0.2591,0.2628,0],[0.2682,0.6012,0],[0.3139,0.8822,0],[0.4706,0.8792,0],[0.515,0.5952,0],[0.5202,0.2416,0],[0.6129,0.1026,0],[0.7187,0.2296,0],[0.7239,0.5891,0],[0.7304,0.9004,0],[0.7605,0.1963,1],[0.848,0.0996,1],[0.9341,0.2235,1],[0.9381,0.6012,1],[0.942,0.9064,1]],"na":[[0.2069,0.8893,0],[0.125,0.7207,0],[0.1314,0.2425,0],[0.2415,0.0923,0],[0.3545,0.3452,0],[0.3595,0.6379,0],[0.3595,0.8954,0],[0.4287,0.5307,1],[0.6137,0.5582,1],[0.7288,0.6947,1],[0.7062,0.8556,1],[0.5883,0.897,1],[0.5374,0.7544,1],[0.5381,0.4096,1],[0.6052,0.1781,1],[0.7366,0.1076,1],[0.863,0.2011,1],[0.9054,0.4172,1],[0.911,0.6579,1],[0.9153,0.8847,1]],"ca":[[0.2,0.88,0],[0.08,0.62,0],[0.12,0.25,0],[0.3,0.08,0],[0.46,0.28,0],[0.46,0.62,0],[0.4,0.9,0],[0.28,0.76,0],[0.36,0.58,0],[0.52,0.58,0],[0.6,0.78,0],[0.68,0.92,0],[0.755,0.65,0],[0.74,0.35,0],[0.66,0.13,0],[0.8,0.1,0],[0.935,0.25,0],[0.935,0.58,0],[0.935,0.92,0]],"ra":[[0.1455,0.3264,0],[0.0762,0.0685,0],[0.3623,0.1544,0],[0.3623,0.4355,0],[0.2468,0.7133,0],[0.3623,0.829,0],[0.5506,0.829,0],[0.5773,0.5248,0],[0.6519,0.1544,0],[0.8598,0.1544,0],[0.9238,0.5248,0],[0.9238,0.829,0]],"ka":[[0.1198,0.8519,0],[0.0599,0.4595,0],[0.1198,0.1353,0],[0.263,0.4595,0],[0.263,0.8519,0],[0.4089,0.5448,1],[0.5859,0.724,1],[0.4401,0.8519,1],[0.4922,0.1353,1],[0.7474,0.276,1],[0.7474,0.8519,1],[0.862,0.1353,2],[0.9505,0.4595,2],[0.9505,0.8519,2]],"da":[[0.1432,0.8644,0],[0.0703,0.6267,0],[0.1068,0.1392,0],[0.388,0.1392,0],[0.2839,0.5053,0],[0.3203,0.8644,0],[0.5286,0.6267,0],[0.7214,0.6267,0],[0.6276,0.8644,0],[0.5755,0.2729,0],[0.8359,0.1392,0],[0.9245,0.6267,0],[0.9245,0.8644,0]],"ta":[[0.0833,0.7985,0],[0.0833,0.1603,0],[0.2578,0.2097,0],[0.2891,0.7985,0],[0.5703,0.7985,0],[0.4401,0.1603,0],[0.6849,0.1603,0],[0.737,0.4753,0],[0.737,0.8644,0],[0.8724,0.1603,1],[0.9453,0.4753,1],[0.9453,0.8644,1]],"sa":[[0.1354,0.8464,0],[0.0651,0.566,0],[0.1354,0.2013,0],[0.4036,0.2013,0],[0.4297,0.8464,0],[0.2786,0.7694,0],[0.4036,0.566,0],[0.6745,0.8464,0],[0.7161,0.2636,0],[0.9323,0.2013,0],[0.9323,0.8464,0]],"wa":[[0.1589,0.8761,0],[0.0755,0.5354,0],[0.1328,0.134,0],[0.3255,0.2723,0],[0.3932,0.8761,0],[0.6849,0.8086,0],[0.6849,0.3634,0],[0.5964,0.134,0],[0.8828,0.134,0],[0.9245,0.8761,0]],"la":[[0.1224,0.858,0],[0.0599,0.5,0],[0.1484,0.1243,0],[0.2734,0.3132,0],[0.2734,0.858,0],[0.388,0.1243,1],[0.487,0.5,1],[0.5286,0.858,1],[0.7057,0.858,1],[0.7839,0.1243,1],[0.9427,0.3132,1],[0.9427,0.858,1]],"pa":[[0.2,0.93,0],[0.08,0.65,0],[0.1,0.22,0],[0.23,0.1,0],[0.355,0.25,0],[0.37,0.6,0],[0.42,0.89,0],[0.55,0.89,0],[0.655,0.6,0],[0.66,0.25,0],[0.8,0.1,0],[0.92,0.3,0],[0.925,0.65,0],[0.925,0.95,0]],"dha":[[0.1276,0.8811,0],[0.0651,0.5871,0],[0.0964,0.1653,0],[0.2682,0.1653,0],[0.3099,0.8134,0],[0.4714,0.8134,0],[0.5026,0.5871,0],[0.6068,0.8811,0],[0.7161,0.5871,0],[0.7682,0.1653,0],[0.9375,0.2853,0],[0.9375,0.8811,0]],"ja":[[0.2,0.93,0],[0.08,0.65,0],[0.1,0.22,0],[0.23,0.1,0],[0.355,0.25,0],[0.36,0.6,0],[0.42,0.89,0],[0.52,0.87,0],[0.54,0.6,0],[0.56,0.33,0],[0.66,0.12,0],[0.82,0.07,0],[0.95,0.13,0],[0.8,0.31,0],[0.66,0.47,0],[0.8,0.57,0],[0.91,0.7,0],[0.92,0.93,0]],"ya":[[0.15,0.93,0],[0.06,0.62,0],[0.08,0.28,0],[0.17,0.12,0],[0.24,0.3,0],[0.24,0.62,0],[0.33,0.9,0],[0.41,0.62,0],[0.41,0.3,0],[0.5,0.12,0],[0.595,0.3,0],[0.595,0.62,0],[0.68,0.9,0],[0.77,0.62,0],[0.77,0.3,0],[0.86,0.12,0],[0.945,0.32,0],[0.945,0.62,0],[0.945,0.93,0]],"nya":[[0.0911,0.8763,0],[0.0495,0.4631,0],[0.0911,0.1701,0],[0.2109,0.1701,0],[0.2474,0.8763,0],[0.4036,0.8763,0],[0.3464,0.4631,1],[0.3464,0.1701,1],[0.4505,0.1701,1],[0.5495,0.1701,1],[0.612,0.4631,1],[0.612,0.8763,1],[0.7422,0.1701,2],[0.7786,0.8763,2],[0.888,0.1701,3],[0.9505,0.5812,3],[0.9505,0.8763,3]],"ma":[[0.21,0.93,0],[0.07,0.62,0],[0.09,0.25,0],[0.22,0.1,0],[0.38,0.1,0],[0.5,0.12,0],[0.35,0.3,0],[0.46,0.5,0],[0.32,0.66,0],[0.4,0.91,0],[0.56,0.91,0],[0.66,0.7,0],[0.65,0.35,0],[0.79,0.08,0],[0.925,0.3,0],[0.925,0.65,0],[0.925,0.95,0]],"ga":[[0.1449,0.6042,0],[0.0765,0.2966,0],[0.2554,0.1346,0],[0.3553,0.5298,0],[0.3553,0.872,0],[0.3869,0.2222,0],[0.5658,0.1346,0],[0.6394,0.5298,0],[0.6394,0.872,0],[0.7289,0.1346,0],[0.9235,0.2222,0],[0.9235,0.872,0]],"ba":[[0.18,0.95,0],[0.065,0.62,0],[0.08,0.28,0],[0.18,0.1,0],[0.28,0.3,0],[0.3,0.62,0],[0.37,0.9,0],[0.46,0.9,0],[0.52,0.88,0],[0.485,0.7,0],[0.46,0.47,1],[0.37,0.34,1],[0.4,0.13,1],[0.48,0.08,1],[0.56,0.22,1],[0.64,0.1,1],[0.74,0.3,1],[0.74,0.62,1],[0.74,0.94,1],[0.79,0.18,2],[0.87,0.1,2],[0.945,0.3,2],[0.945,0.62,2],[0.945,0.94,2]],"tha":[[0.2,0.79,0],[0.07,0.55,0],[0.09,0.2,0],[0.2,0.06,0],[0.3,0.22,0],[0.3,0.5,0],[0.38,0.74,0],[0.47,0.6,0],[0.57,0.5,0],[0.66,0.6,0],[0.58,0.75,0],[0.47,0.87,0],[0.56,0.96,0],[0.68,0.9,0],[0.6,0.38,1],[0.49,0.3,1],[0.53,0.08,1],[0.69,0.2,1],[0.8,0.06,1],[0.93,0.25,1],[0.93,0.52,1],[0.93,0.78,1]],"nga":[[0.2,0.95,0],[0.07,0.62,0],[0.09,0.25,0],[0.2,0.08,0],[0.32,0.28,0],[0.33,0.6,0],[0.4,0.89,0],[0.53,0.9,0],[0.64,0.9,0],[0.6,0.76,0],[0.56,0.66,0],[0.58,0.47,1],[0.47,0.36,1],[0.5,0.12,1],[0.6,0.05,1],[0.7,0.2,1],[0.82,0.07,1],[0.93,0.25,1],[0.93,0.6,1],[0.93,0.95,1]]};                 // urutan bintang resmi dari editor (diisi dari hasil editor)
+const BAKED = {"ha":[[0.1285,0.9034,0],[0.0424,0.6314,0],[0.0411,0.2779,0],[0.1507,0.0906,0],[0.2591,0.2628,0],[0.2682,0.6012,0],[0.3139,0.8822,0],[0.4706,0.8792,0],[0.515,0.5952,0],[0.5202,0.2416,0],[0.6129,0.1026,0],[0.7187,0.2296,0],[0.7239,0.5891,0],[0.7304,0.9004,0],[0.7605,0.1963,1],[0.848,0.0996,1],[0.9341,0.2235,1],[0.9381,0.6012,1],[0.942,0.9064,1]],"na":[[0.2069,0.8893,0],[0.125,0.7207,0],[0.1314,0.2425,0],[0.2415,0.0923,0],[0.3545,0.3452,0],[0.3595,0.6379,0],[0.3595,0.8954,0],[0.4287,0.5307,1],[0.6137,0.5582,1],[0.7288,0.6947,1],[0.7062,0.8556,1],[0.5883,0.897,1],[0.5374,0.7544,1],[0.5381,0.4096,1],[0.6052,0.1781,1],[0.7366,0.1076,1],[0.863,0.2011,1],[0.9054,0.4172,1],[0.911,0.6579,1],[0.9153,0.8847,1]],"ca":[[0.2,0.88,0],[0.08,0.62,0],[0.12,0.25,0],[0.3,0.08,0],[0.46,0.28,0],[0.46,0.62,0],[0.4,0.9,0],[0.28,0.76,0],[0.36,0.58,0],[0.52,0.58,0],[0.6,0.78,0],[0.68,0.92,0],[0.755,0.65,0],[0.74,0.35,0],[0.66,0.13,0],[0.8,0.1,0],[0.935,0.25,0],[0.935,0.58,0],[0.935,0.92,0]],"ra":[[0.1455,0.3264,0],[0.0762,0.0685,0],[0.3623,0.1544,0],[0.3623,0.4355,0],[0.2468,0.7133,0],[0.3623,0.829,0],[0.5506,0.829,0],[0.5773,0.5248,0],[0.6519,0.1544,0],[0.8598,0.1544,0],[0.9238,0.5248,0],[0.9238,0.829,0]],"ka":[[0.1198,0.8519,0],[0.0599,0.4595,0],[0.1198,0.1353,0],[0.263,0.4595,0],[0.263,0.8519,0],[0.4089,0.5448,1],[0.5859,0.724,1],[0.4401,0.8519,1],[0.4922,0.1353,1],[0.7474,0.276,1],[0.7474,0.8519,1],[0.862,0.1353,2],[0.9505,0.4595,2],[0.9505,0.8519,2]],"da":[[0.1432,0.8644,0],[0.0703,0.6267,0],[0.1068,0.1392,0],[0.388,0.1392,0],[0.2839,0.5053,0],[0.3203,0.8644,0],[0.5286,0.6267,0],[0.7214,0.6267,0],[0.6276,0.8644,0],[0.5755,0.2729,0],[0.8359,0.1392,0],[0.9245,0.6267,0],[0.9245,0.8644,0]],"ta":[[0.0833,0.7985,0],[0.0833,0.1603,0],[0.2578,0.2097,0],[0.2891,0.7985,0],[0.5703,0.7985,0],[0.4401,0.1603,0],[0.6849,0.1603,0],[0.737,0.4753,0],[0.737,0.8644,0],[0.8724,0.1603,1],[0.9453,0.4753,1],[0.9453,0.8644,1]],"sa":[[0.1354,0.8464,0],[0.0651,0.566,0],[0.1354,0.2013,0],[0.4036,0.2013,0],[0.4297,0.8464,0],[0.2786,0.7694,0],[0.4036,0.566,0],[0.6745,0.8464,0],[0.7161,0.2636,0],[0.9323,0.2013,0],[0.9323,0.8464,0]],"wa":[[0.1589,0.8761,0],[0.0755,0.5354,0],[0.1328,0.134,0],[0.3255,0.2723,0],[0.3932,0.8761,0],[0.6849,0.8086,0],[0.6849,0.3634,0],[0.5964,0.134,0],[0.8828,0.134,0],[0.9245,0.8761,0]],"la":[[0.1224,0.858,0],[0.0599,0.5,0],[0.1484,0.1243,0],[0.2734,0.3132,0],[0.2734,0.858,0],[0.388,0.1243,1],[0.487,0.5,1],[0.5286,0.858,1],[0.7057,0.858,1],[0.7839,0.1243,1],[0.9427,0.3132,1],[0.9427,0.858,1]],"pa":[[0.2,0.93,0],[0.08,0.65,0],[0.1,0.22,0],[0.23,0.1,0],[0.355,0.25,0],[0.37,0.6,0],[0.42,0.89,0],[0.55,0.89,0],[0.655,0.6,0],[0.66,0.25,0],[0.8,0.1,0],[0.92,0.3,0],[0.925,0.65,0],[0.925,0.95,0]],"dha":[[0.1276,0.8811,0],[0.0651,0.5871,0],[0.0964,0.1653,0],[0.2682,0.1653,0],[0.3099,0.8134,0],[0.4714,0.8134,0],[0.5026,0.5871,0],[0.6068,0.8811,0],[0.7161,0.5871,0],[0.7682,0.1653,0],[0.9375,0.2853,0],[0.9375,0.8811,0]],"ja":[[0.2,0.93,0],[0.08,0.65,0],[0.1,0.22,0],[0.23,0.1,0],[0.355,0.25,0],[0.36,0.6,0],[0.42,0.89,0],[0.52,0.87,0],[0.54,0.6,0],[0.56,0.33,0],[0.66,0.12,0],[0.82,0.07,0],[0.95,0.13,0],[0.8,0.31,0],[0.66,0.47,0],[0.8,0.57,0],[0.91,0.7,0],[0.92,0.93,0]],"ya":[[0.15,0.93,0],[0.06,0.62,0],[0.08,0.28,0],[0.17,0.12,0],[0.24,0.3,0],[0.24,0.62,0],[0.33,0.9,0],[0.41,0.62,0],[0.41,0.3,0],[0.5,0.12,0],[0.595,0.3,0],[0.595,0.62,0],[0.68,0.9,0],[0.77,0.62,0],[0.77,0.3,0],[0.86,0.12,0],[0.945,0.32,0],[0.945,0.62,0],[0.945,0.93,0]],"nya":[[0.0911,0.8763,0],[0.0495,0.4631,0],[0.0911,0.1701,0],[0.2109,0.1701,0],[0.2474,0.8763,0],[0.4036,0.8763,0],[0.3464,0.4631,1],[0.3464,0.1701,1],[0.4505,0.1701,1],[0.5495,0.1701,1],[0.612,0.4631,1],[0.612,0.8763,1],[0.7422,0.1701,2],[0.7786,0.8763,2],[0.888,0.1701,3],[0.9505,0.5812,3],[0.9505,0.8763,3]],"ma":[[0.21,0.93,0],[0.07,0.62,0],[0.09,0.25,0],[0.22,0.1,0],[0.38,0.1,0],[0.5,0.12,0],[0.35,0.3,0],[0.46,0.5,0],[0.32,0.66,0],[0.4,0.91,0],[0.56,0.91,0],[0.66,0.7,0],[0.65,0.35,0],[0.79,0.08,0],[0.925,0.3,0],[0.925,0.65,0],[0.925,0.95,0]],"ga":[[0.1449,0.6042,0],[0.0765,0.2966,0],[0.2554,0.1346,0],[0.3553,0.5298,0],[0.3553,0.872,0],[0.3869,0.2222,0],[0.5658,0.1346,0],[0.6394,0.5298,0],[0.6394,0.872,0],[0.7289,0.1346,0],[0.9235,0.2222,0],[0.9235,0.872,0]],"ba":[[0.18,0.95,0],[0.065,0.62,0],[0.08,0.28,0],[0.18,0.1,0],[0.28,0.3,0],[0.3,0.62,0],[0.37,0.9,0],[0.46,0.9,0],[0.52,0.88,0],[0.485,0.7,0],[0.46,0.47,1],[0.37,0.34,1],[0.4,0.13,1],[0.48,0.08,1],[0.56,0.22,1],[0.64,0.1,1],[0.74,0.3,1],[0.74,0.62,1],[0.74,0.94,1],[0.79,0.18,2],[0.87,0.1,2],[0.945,0.3,2],[0.945,0.62,2],[0.945,0.94,2]],"tha":[[0.2,0.79,0],[0.07,0.55,0],[0.09,0.2,0],[0.2,0.06,0],[0.3,0.22,0],[0.3,0.5,0],[0.38,0.74,0],[0.55,0.76,0],[0.66,0.6,0],[0.57,0.5,0],[0.47,0.6,0],[0.47,0.86,0],[0.56,0.96,0],[0.68,0.9,0],[0.6,0.38,1],[0.49,0.3,1],[0.53,0.08,1],[0.69,0.2,1],[0.8,0.06,1],[0.93,0.25,1],[0.93,0.52,1],[0.93,0.78,1]],"nga":[[0.2,0.95,0],[0.07,0.62,0],[0.09,0.25,0],[0.2,0.08,0],[0.32,0.28,0],[0.33,0.6,0],[0.4,0.89,0],[0.53,0.9,0],[0.64,0.9,0],[0.6,0.76,0],[0.56,0.66,0],[0.58,0.47,1],[0.47,0.36,1],[0.5,0.12,1],[0.6,0.05,1],[0.7,0.2,1],[0.82,0.07,1],[0.93,0.25,1],[0.93,0.6,1],[0.93,0.95,1]]};                 // urutan bintang resmi dari editor (diisi dari hasil editor)
 const ORDER_KEY = 'dolanGerak.nulisAksara.urutan.v1';
 /* versi game yang terbit: false. Editor urutan bintang (file terpisah, di luar web): true */
 const EDITOR_ONLY = /*__EDITOR_ONLY__*/false;
@@ -1239,7 +1247,15 @@ function buildReveal(G, op) {          /* setiap titik huruf "milik" titik jalur
   let hv = new Float32Array(1 << 14), hi = new Int32Array(1 << 14), hn = 0;
   const push = function (v, i) { if (hn >= hv.length) { const v2 = new Float32Array(hv.length * 2), i2 = new Int32Array(hv.length * 2); v2.set(hv); i2.set(hi); hv = v2; hi = i2; } let k = hn++; while (k) { const p = (k - 1) >> 1; if (hv[p] <= v) break; hv[k] = hv[p]; hi[k] = hi[p]; k = p; } hv[k] = v; hi[k] = i; };
   const pop = function () { const top = hi[0], lv = hv[--hn], li = hi[hn]; let k = 0; for (;;) { const l = 2 * k + 1; if (l >= hn) break; const r = l + 1, m = r < hn && hv[r] < hv[l] ? r : l; if (hv[m] >= lv) break; hv[k] = hv[m]; hi[k] = hi[m]; k = m; } hv[k] = lv; hi[k] = li; return top; };
-  op.forEach(function (o, k) { const c = Math.max(0, Math.min(n - 1, ((o.y - 1) >> 1) * gw + ((o.x - 1) >> 1))); if (G.any[c] && dist[c] > 0) { dist[c] = 0; lab[c] = k; push(0, c); } });
+  const near = new Int32Array(n).fill(-1), NR = 5;      /* titik jalur yang melewati ulang goresan yang sama (bolak-balik) tidak jadi sumber -> warna tidak bergaris */
+  op.forEach(function (o, k) {
+    const c = Math.max(0, Math.min(n - 1, ((o.y - 1) >> 1) * gw + ((o.x - 1) >> 1)));
+    if (!G.any[c] || dist[c] === 0) return;
+    if (near[c] >= 0 && k - near[c] > 14) return;
+    dist[c] = 0; lab[c] = k; push(0, c);
+    const cx = c % gw, cy = (c / gw) | 0;
+    for (let dy = -NR; dy <= NR; dy++) for (let dx = -NR; dx <= NR; dx++) { const xx = cx + dx, yy = cy + dy; if (xx < 0 || yy < 0 || xx >= gw || yy >= G.gh || dx * dx + dy * dy > NR * NR) continue; const j = yy * gw + xx; if (near[j] < 0) near[j] = k; }
+  });
   const DX = [1, -1, 0, 0, 1, 1, -1, -1], DY = [0, 0, 1, -1, 1, -1, 1, -1], DC = [1, 1, 1, 1, 1.414, 1.414, 1.414, 1.414];
   while (hn) {
     const d0 = hv[0], i = pop(); if (d0 > dist[i]) continue; const x = i % gw, y = (i / gw) | 0;
@@ -2652,7 +2668,7 @@ function stBuild(nums) {
   /* tampilan */
   ST.P.forEach(function (q, i) {
     const el = document.createElement('section'); el.className = 'stp'; el.setAttribute('data-n', q.n);
-    const bg = function (k, cls) { return '<img class="stbg' + (cls || '') + '" alt="" src="' + ST_DIR + 'img/' + k + '.webp" onerror="this.style.visibility=\'hidden\'">'; };
+    const bg = function (k, cls) { return '<img class="stbg' + (cls || '') + '" alt="" data-src="' + ST_DIR + 'img/' + k + '.webp" onerror="this.style.visibility=\'hidden\'">'; };   /* src dipasang hanya untuk adegan dekat (stImgWin) */
     let h = '<div class="stcam">' + (q.view ? '<canvas class="stvid" width="1280" height="720"></canvas>' : '') + (q.img ? bg(q.img) : '') + q.swaps.map(function (w) { return bg(w.img, ' sw'); }).join('') + '<div class="stfx"></div>' + (q.over ? '<div class="stover">' + q.over + '</div>' : '') + '</div>';
     if (q.game) h += '<div class="stui"><div class="stgi ' + (q.game.cls || '') + '"><div class="sgt">' + q.game.title + '</div><div class="sgp"><b>' + q.game.head + '</b><span class="sgsub">' + q.game.sub + '</span><button class="bigbtn gold stcta" type="button">' + q.btn + '</button><span class="sglinks"><button class="linkbtn stnocam" type="button">Main tanpa kamera</button><button class="linkbtn stskipg" type="button">Lewati</button></span></div></div></div>';
     else if (q.btn) h += '<div class="stui"><div class="stgate"><button class="bigbtn gold stcta" type="button">' + q.btn + '</button></div></div>';
@@ -2713,7 +2729,7 @@ function stShowCapText(who, text, key) {
   if (ST.capKey === key) return; ST.capKey = key;
   const s = ST_SP[who], cap = $('stCap'), chip = $('stChip'), av = $('stAv');
   cap.style.setProperty('--c', s.col); chip.style.setProperty('--c', s.col); chip.style.setProperty('--cc', s.cc); chip.textContent = s.name;
-  if (s.av) { av.className = 'av'; av.style.setProperty('--img', 'url(' + s.av + ')'); chip.style.setProperty('--sh', '-27cqw'); } else { av.className = 'av none'; chip.style.setProperty('--sh', '-34cqw'); }
+  if (s.av) { av.className = 'av'; av.style.setProperty('--img', 'url(' + s.av + ')'); } else av.className = 'av none';
   $('stText').innerHTML = text.split(' ').map(function (w) { return '<span class="cw">' + w + '</span>'; }).join(' ');
   ST.capWords = [].slice.call($('stText').querySelectorAll('.cw')); cap.classList.add('on');
 }
@@ -2755,7 +2771,7 @@ function stLeafGo() {
 }
 function stEnter(i, how) {
   const prevI = ST.shown; ST.shown = i; const p = ST.P[i], el = ST.PEL[i], pe = prevI >= 0 ? ST.PEL[prevI] : null;
-  stStopVoices(); stHideCap(); ST.fired = {}; ST.leafIn = false; stPrefetch(i);
+  stStopVoices(); stHideCap(); ST.fired = {}; ST.leafIn = false; stPrefetch(i); stImgWin(i);
   const en = how === 'seq' ? (p.enter || { t: 'cut' }) : { t: 'cut' }, d = en.d || 0;
   clearTimeout(ST.outT);
   ST.PEL.forEach(function (e, k) { e.classList.toggle('act', k === i || k === prevI); if (k !== i && k !== prevI) { e.style.transition = 'none'; e.style.opacity = 0; e.style.zIndex = 0; e.style.pointerEvents = 'none'; } });
@@ -2791,8 +2807,11 @@ function stRender() {
     if (inr) active = l;
     if (inr && ST.playing && !ST.gate) {
       a.muted = !vOn;
-      if (a.paused) { try { a.currentTime = Math.max(0, local - l.a); } catch (e) { /* abaikan */ } const pr = a.play(); if (pr && pr.catch) pr.catch(function () { /* abaikan */ }); }
-      else if (Math.abs(a.currentTime - (local - l.a)) > 0.5) { try { a.currentTime = local - l.a; } catch (e) { /* abaikan */ } }
+      if (a.paused) {
+        const want = Math.max(0, local - l.a), done = a.ended && want >= (a.duration || 1e9) - 0.2;   /* sudah habis diputar untuk baris ini: jangan diulang */
+        if (!done) { if (a.ended || Math.abs(a.currentTime - want) > 0.3) { try { a.currentTime = want; } catch (e) { /* abaikan */ } } const pr = a.play(); if (pr && pr.catch) pr.catch(function () { /* abaikan */ }); }
+      }
+      else if (!a.paused && Math.abs(a.currentTime - (local - l.a)) > 2.5) { try { a.currentTime = local - l.a; } catch (e) { /* abaikan */ } }   /* hanya untuk loncat jauh */
     } else if (!a.paused) a.pause();
   });
   if (active) {
@@ -2821,14 +2840,53 @@ function stVoiceHold(now) {
   if (!ST.waitSince) ST.waitSince = now;
   return now - ST.waitSince < 6000;
 }
+/* revisi 2 Des: suara yang sedang diputar menjadi PATOKAN jam cerita (bukan sebaliknya).
+   Dulu jam berjalan sendiri lalu suara "dikejar" (diloncatkan) kalau selisih > 0,5 dtk -> terdengar "se.. se.. seperti". */
+function stVoiceClock(dt) {
+  const i = stPanelAt(ST.clock), p = ST.P[i], base = ST.START[i], local = ST.clock - base;
+  if (!S.settings.voice) return ST.clock + dt;
+  const l = p.lines.find(function (q) { return local >= q.a && local < q.end; });
+  if (!l) return ST.clock + dt;
+  const a = stAud(l);
+  if (a.error || a.paused) return ST.clock + dt;
+  const t = base + l.a + a.currentTime;           /* posisi suara sekarang */
+  if (t <= ST.clock) return ST.clock;             /* suara masih memuat / tersendat: jam ikut menunggu */
+  return Math.min(t, ST.clock + 0.25);
+}
+/* revisi 2 Des (layar hitam di iPad): dulu semua ~50 gambar adegan dipasang sekaligus -> memori iPad penuh, gambar tidak tampil.
+   Sekarang hanya adegan sebelumnya, sekarang, dan 3 berikutnya yang punya gambar; yang jauh dilepas. */
+function stImgWin(i) {
+  ST.winAt = i;
+  ST.PEL.forEach(function (el, k) {
+    const near = k >= i - 1 && k <= i + 3;
+    el.querySelectorAll('img.stbg').forEach(function (im) {
+      if (near) { if (!im.getAttribute('src')) im.setAttribute('src', im.dataset.src); }
+      else if (im.getAttribute('src')) { im.removeAttribute('src'); }
+    });
+  });
+}
+function stImgReady(k) {
+  const el = ST.PEL[k]; if (!el) return true;
+  return [].every.call(el.querySelectorAll('img.stbg'), function (im) { return !im.getAttribute('src') ? false : (im.complete && (im.naturalWidth > 0 || im.style.visibility === 'hidden')); });
+}
+function stImgHold(now) {        /* tunggu gambar adegan ini (dan adegan berikutnya kalau sudah dekat pergantian), maks 8 dtk */
+  const i = stPanelAt(ST.clock), p = ST.P[i], left = ST.START[i] + p.dur - ST.clock;
+  if (ST.winAt !== i) stImgWin(i);
+  let ok = stImgReady(i); if (ok && left < 1.2 && i + 1 < ST.P.length) ok = stImgReady(i + 1);
+  if (ok) { ST.imgWait = 0; if (!$('stWait').hidden) $('stWait').hidden = true; return false; }
+  if (!ST.imgWait) ST.imgWait = now;
+  const w = now - ST.imgWait; if (w > 600) $('stWait').hidden = false;
+  if (w < 8000) return true;
+  $('stWait').hidden = true; return false;
+}
 function stPrefetch(i) {          /* muat dulu suara adegan ini dan dua adegan berikutnya */
   for (let k = i; k < Math.min(ST.P.length, i + 3); k++) ST.P[k].lines.forEach(function (l) { const a = stAud(l); if (a.readyState === 0 && a.networkState !== 2) { try { a.load(); } catch (e) { /* abaikan */ } } });
 }
 function stStep(now) {
   const dt = Math.min(0.1, (now - ST.last) / 1000 || 0); ST.last = now;
   if (!ST.started) return;
-  if (ST.playing && !ST.gate && !ST.ended && !stVoiceHold(now)) {
-    let nc = Math.min(ST.TOTAL, ST.clock + dt); const ci = stPanelAt(ST.clock), cp = ST.P[ci], lim = ST.START[ci] + cp.dur - 0.002;
+  if (ST.playing && !ST.gate && !ST.ended && !stVoiceHold(now) && !stImgHold(now)) {
+    let nc = Math.min(ST.TOTAL, stVoiceClock(dt)); const ci = stPanelAt(ST.clock), cp = ST.P[ci], lim = ST.START[ci] + cp.dur - 0.002;
     if (cp.btn && !ST.gateDone[ci] && nc >= lim) { nc = lim; ST.gate = true; }
     /* revisi 14 Nov: adegan 48 — foto bersama (hitung mundur, potret, unduh) bila kamera menyala */
     if (cp.photo && !ST.gateDone[ci] && !ST.shot && camLive() && nc - ST.START[ci] >= cp.voiceEnd + 0.6) { ST.gate = true; stPhoto(ci); }
@@ -2959,11 +3017,12 @@ function stPreload() {
   const urls = {}; ST.P.forEach(function (p) { if (p.img) urls[p.img] = 1; p.swaps.forEach(function (w) { urls[w.img] = 1; }); });
   ['av_aji', 'av_dora', 'av_sembada'].forEach(function (k) { urls[k] = 1; });
   const first = ST.P[0].img; let firstOk = true, fin = false;
+  const need = {}; ST.P.slice(0, 2).forEach(function (p) { if (p.img) need[p.img] = 1; });
   return new Promise(function (res) {
-    const keys = Object.keys(urls); let left = keys.length;
+    const keys = Object.keys(urls); let left = Object.keys(need).length || 1;
     function done() { if (fin) return; fin = true; clearTimeout(to); res(firstOk); }
     const to = setTimeout(done, 12000);
-    keys.forEach(function (k) { const im = new Image(); im.onload = im.onerror = function (e) { if (e.type === 'error' && k === first) firstOk = false; if (--left <= 0) done(); }; im.src = ST_DIR + 'img/' + k + '.webp'; });
+    keys.forEach(function (k) { const im = new Image(); im.onload = im.onerror = function (e) { if (e.type === 'error' && k === first) firstOk = false; if (need[k] && --left <= 0) done(); }; im.src = ST_DIR + 'img/' + k + '.webp'; });
   });
 }
 function startStory(mode, done) {
